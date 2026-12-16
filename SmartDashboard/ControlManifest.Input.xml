@@ -1,0 +1,39 @@
+<manifest>
+<control namespace="AnandJagtap" constructor="SmartDashboard" version="0.0.3" display-name-key="Smart Dashboard" description-key="Point it at any table, list or collection and it builds KPI cards, charts, filters and a table automatically." control-type="standard">
+<external-service-usage enabled="false"> </external-service-usage>
+<!--  The data to visualize. In the app: set Items, then add fields with "Edit fields".  -->
+<data-set name="Items" display-name-key="Items" description-key="Table, SharePoint list or collection to visualize"> </data-set>
+<!--  Inputs  -->
+<property name="Title" display-name-key="Title" description-key="Heading shown at the top" of-type="SingleLine.Text" usage="input" default-value="Dashboard"/>
+<property name="Config" display-name-key="Config" description-key="Optional layout JSON. Leave empty for automatic, or feed LayoutJson back in to keep a saved layout." of-type="Multiple" usage="input"/>
+<property name="AllowCustomize" display-name-key="Allow customize" description-key="Show the Customize button so users can change charts and KPIs" of-type="TwoOptions" usage="input" default-value="true"/>
+<property name="ExportDownload" display-name-key="Export downloads CSV" description-key="When Export is clicked, also download a CSV file in the browser" of-type="TwoOptions" usage="input" default-value="true"/>
+<property name="AccentColor" display-name-key="Accent color" description-key="Brand colour for buttons and single-colour charts, e.g. #0F6CBD. Leave empty for default." of-type="SingleLine.Text" usage="input"/>
+<property name="Compact" display-name-key="Compact" description-key="Tighter spacing for small screens" of-type="TwoOptions" usage="input" default-value="false"/>
+<property name="RefreshSeconds" display-name-key="Refresh seconds" description-key="Reload the data every N seconds (0 = off, minimum 30)" of-type="Whole.None" usage="input" default-value="0"/>
+<property name="RotateSeconds" display-name-key="Rotate views seconds" description-key="TV mode: switch between saved views every N seconds (0 = off)" of-type="Whole.None" usage="input" default-value="0"/>
+<property name="DarkMode" display-name-key="Dark mode" description-key="Use the dark theme" of-type="TwoOptions" usage="input" default-value="false"/>
+<property name="MaxRows" display-name-key="Max rows" description-key="Stop loading after this many rows" of-type="Whole.None" usage="input" default-value="2000"/>
+<property name="RowsPerPage" display-name-key="Rows per page" description-key="Rows shown per page in the table" of-type="Whole.None" usage="input" default-value="10"/>
+<property name="ResetKey" display-name-key="Reset key" description-key="Change this value to clear all filters" of-type="SingleLine.Text" usage="input"/>
+<!--  Outputs  -->
+<property name="FilterJson" display-name-key="Filter JSON" description-key="Current filters as JSON" of-type="Multiple" usage="bound"/>
+<property name="FilteredCount" display-name-key="Filtered count" description-key="Rows that match the current filters" of-type="Whole.None" usage="bound"/>
+<property name="SelectedId" display-name-key="Selected ID" description-key="Record ID of the clicked table row" of-type="SingleLine.Text" usage="bound"/>
+<property name="SelectedJson" display-name-key="Selected JSON" description-key="Values of the clicked table row as JSON" of-type="Multiple" usage="bound"/>
+<property name="LayoutJson" display-name-key="Layout JSON" description-key="The current layout. Save it and pass it back into Config to restore it." of-type="Multiple" usage="bound"/>
+<property name="ChartClickJson" display-name-key="Chart click JSON" description-key="Column and value of the last chart click" of-type="Multiple" usage="bound"/>
+<property name="ViewName" display-name-key="View name" description-key="Name of the active saved view (empty = none)" of-type="SingleLine.Text" usage="bound"/>
+<property name="ExportJson" display-name-key="Export JSON" description-key="Filtered rows as JSON, filled when Export is clicked" of-type="Multiple" usage="bound"/>
+<!--  Events  -->
+<event name="OnRowSelect" display-name-key="OnRowSelect" description-key="Runs when a table row is clicked"/>
+<event name="OnFilterChange" display-name-key="OnFilterChange" description-key="Runs when any filter changes"/>
+<event name="OnLayoutChange" display-name-key="OnLayoutChange" description-key="Runs when a user changes the layout in Customize"/>
+<event name="OnChartClick" display-name-key="OnChartClick" description-key="Runs when a bar, slice, segment or cell is clicked"/>
+<event name="OnExport" display-name-key="OnExport" description-key="Runs when Export is clicked"/>
+<resources>
+<code path="index.ts" order="1"/>
+<css path="css/SmartDashboard.css" order="1"/>
+</resources>
+</control>
+</manifest>
