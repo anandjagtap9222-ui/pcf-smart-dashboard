@@ -2,7 +2,7 @@
 
 A Power Apps Component Framework (PCF) control for **canvas apps** that turns any table, SharePoint list or collection into a live dashboard — KPI cards, charts, filters, insights and a records table — with no chart wiring by the maker. Point it at a data source, add the fields, and it builds itself.
 
-![Smart Dashboard](images/screenshot.png)
+![Smart Dashboard](images/Screenshot.png)
 
 ## Features
 
