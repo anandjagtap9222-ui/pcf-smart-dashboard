@@ -94,4 +94,4 @@ In the app: insert from **Get more components → Code**, set `Items` to your li
 
 ## License
 
-MIT © 2026 Anand S. Jagtap — Application Developer, COE, SKP Business Consulting.
+MIT © 2026 Anand S. Jagtap 
